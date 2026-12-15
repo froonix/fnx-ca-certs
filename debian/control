@@ -1,0 +1,34 @@
+Source: fnx-ca-certs
+Section: fnx
+Priority: optional
+Maintainer: Christian Schrötter <cs@fnx.li>
+Build-Depends: debhelper-compat (= 13), openssl
+Standards-Version: 4.5.0
+Vcs-Git: https://github.com/froonix/fnx-ca-certs.git
+Vcs-Browser: https://github.com/froonix/fnx-ca-certs
+
+Package: fnx-ca-certs
+Architecture: all
+Depends: ca-certificates, ${misc:Depends}
+Suggests: fnx-browser-policies
+Description: Froonix CA certificates for the system-wide trust store
+ This package adds the internal Froonix CA certificates to the
+ system-wide certificate store.
+ .
+ Chromium and Firefox use their own settings; see fnx-browser-policies.
+
+Package: fnx-browser-policies
+Architecture: all
+Depends: fnx-ca-certs (= ${source:Version}), ${misc:Depends}
+Suggests: chromium, firefox | firefox-esr
+Replaces: fnx-ca-certs (<< 2026.12.15~)
+Breaks: fnx-ca-certs (<< 2026.12.15~)
+Description: Browser policies to trust the Froonix CA certificates
+ This package installs policy files so that Chromium (132 and later) and
+ Firefox trust the Froonix CA certificates from fnx-ca-certs.
+ .
+ The Firefox policy file cannot be shared with other packages. Purge the
+ package to remove the policy files; CAs already added to Firefox profiles
+ have to be deleted manually.
+ .
+ See README.Debian for details.

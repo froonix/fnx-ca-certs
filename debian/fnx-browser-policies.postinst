@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+
+# loads the templates, so they are still available on removal
+. /usr/share/debconf/confmodule
+
+#DEBHELPER#

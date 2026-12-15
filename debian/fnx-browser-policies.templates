@@ -1,0 +1,17 @@
+Template: fnx-browser-policies/remove-note
+Type: note
+Description: Browser policy files are kept until purge!
+ The browser policy files stay in place until the package is purged.
+ .
+ Until then, Chromium still trusts the Froonix CAs. Firefox keeps them in
+ existing profiles. If you are purging the package right now, you can
+ ignore this message.
+
+Template: fnx-browser-policies/purge-note
+Type: note
+Description: Firefox profiles need manual cleanup!
+ The browser policy files have been removed. Restart running browsers.
+ .
+ Firefox keeps the Froonix CAs in every profile of every user. Delete them
+ there manually (Settings, Privacy & Security, View Certificates,
+ Authorities).

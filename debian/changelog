@@ -1,0 +1,9 @@
+fnx-ca-certs (2026.12.15) unstable; urgency=medium
+
+  * Initial public release.
+  * Split browser policies into the new binary package fnx-browser-policies.
+  * Do not trim old entries from NEWS file.
+  * Improve package descriptions.
+  * Bump compatibility level.
+
+ -- Christian Schrötter <cs@fnx.li>  Tue, 15 Dec 2026 12:57:31 +0100

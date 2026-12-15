@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+	if [ -f /usr/share/debconf/confmodule ]; then
+		. /usr/share/debconf/confmodule
+		# show the note again, even if it has been seen before
+		db_fset "fnx-browser-policies/$1-note" seen false || true
+		db_input high "fnx-browser-policies/$1-note" || true
+		db_go || true
+	fi
+fi
+
+#DEBHELPER#

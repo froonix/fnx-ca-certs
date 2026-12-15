@@ -1,0 +1,2 @@
+debian/policies/policies.json   etc/firefox/policies
+debian/policies/froonix-ca.json etc/chromium/policies/managed

@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+LOCALCERTSDIR := /usr/local/share/ca-certificates/fnx-ca-certs
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	sh debian/browser-policies.sh "$(LOCALCERTSDIR)"
+
+override_dh_auto_install:
+	install -d "debian/fnx-ca-certs$(LOCALCERTSDIR)"
+	for cert in certs/*.crt; do \
+		[ -f "$$cert" ] || continue; \
+		install -m 644 "$$cert" "debian/fnx-ca-certs$(LOCALCERTSDIR)/"; \
+	done
+
+override_dh_builddeb:
+	dh_builddeb -- -Zgzip
+
+override_dh_installchangelogs:
+	dh_installchangelogs --no-trim
+
+override_dh_usrlocal:

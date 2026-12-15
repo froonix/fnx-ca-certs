@@ -1,0 +1,34 @@
+# fnx-browser-policies
+This package configures Firefox and Chromium to trust the internal CA
+certificates from fnx-ca-certs.
+
+## Policy files
+Both files are generated at build time and registered as conffiles.
+
+### Chromium (132 and later)
+`/etc/chromium/policies/managed/froonix-ca.json`
+
+If several files in this directory set `CACertificates`, the lists are not
+merged: the file last in alphabetical order wins.
+Check with `chrome://policy`.
+
+### Firefox
+`/etc/firefox/policies/policies.json`
+
+This is Firefox's central policy file and cannot be shared between
+packages. Existing local policies have to be merged into it.
+Check with `about:policies`.
+
+## Local changes
+Do not edit the policy files to add or remove CAs; update the package
+instead. If you modify them anyway and keep your version during an
+upgrade, CA changes will not reach the browsers.
+
+## Removal
+`apt-get remove` removes the CA certificates from the system-wide store,
+but keeps the policy files. Chromium therefore still trusts the CAs. Use
+`apt-get purge fnx-browser-policies` to remove the policy files too.
+CAs already installed into Firefox profiles remain there.
+
+## More information
+https://github.com/froonix/fnx-ca-certs/wiki

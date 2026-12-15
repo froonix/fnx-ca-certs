@@ -1,0 +1,16 @@
+fnx-ca-certs (2026.12.15) unstable; urgency=medium
+
+  New CA "Froonix WWW CA 2026" (RSA 4096). It will replace "Froonix WWW CA"
+  (RSA 2048); both are distributed during the transition.
+
+  Action may be required:
+
+   - Do not issue certificates from the new CA until all clients have
+     received this package.
+   - Restart long-running services that read the CA store only at startup.
+   - Add the new CA manually wherever this package is not used (e.g. Windows,
+     containers, applications with their own CA file or trust store).
+   - Replace all certificates issued by the old CA. The old CA will be
+     removed in a later release.
+
+ -- Christian Schrötter <cs@fnx.li>  Tue, 15 Dec 2026 12:00:00 +0100
